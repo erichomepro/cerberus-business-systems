@@ -48,7 +48,7 @@ export default function CTA() {
           <div className="glass relative h-full overflow-hidden rounded-3xl p-9 md:p-12">
             <div
               className="pointer-events-none absolute inset-0 opacity-70"
-              style={{ background: "radial-gradient(120% 80% at 0% 0%, rgba(56,232,255,0.18), transparent 55%)" }}
+              style={{ background: "radial-gradient(120% 80% at 0% 0%, rgba(0,98,255,0.10), transparent 55%)" }}
             />
             <div className="relative">
               <span className="eyebrow">Let&rsquo;s talk</span>
@@ -61,22 +61,22 @@ export default function CTA() {
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <input
                     placeholder="Name"
-                    className="rounded-xl border border-[var(--color-line)] bg-[var(--color-ink)]/60 px-4 py-3 text-sm outline-none transition-colors focus:border-[var(--color-edge)]"
+                    className="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-2)] px-4 py-3 text-sm outline-none transition-colors placeholder:text-[var(--color-text-faint)] focus:border-[var(--color-signal)]"
                   />
                   <input
                     placeholder="Company"
-                    className="rounded-xl border border-[var(--color-line)] bg-[var(--color-ink)]/60 px-4 py-3 text-sm outline-none transition-colors focus:border-[var(--color-edge)]"
+                    className="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-2)] px-4 py-3 text-sm outline-none transition-colors placeholder:text-[var(--color-text-faint)] focus:border-[var(--color-signal)]"
                   />
                 </div>
                 <input
                   placeholder="Email"
                   type="email"
-                  className="w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-ink)]/60 px-4 py-3 text-sm outline-none transition-colors focus:border-[var(--color-edge)]"
+                  className="w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-2)] px-4 py-3 text-sm outline-none transition-colors placeholder:text-[var(--color-text-faint)] focus:border-[var(--color-signal)]"
                 />
                 <textarea
                   placeholder="What are you trying to improve?"
                   rows={3}
-                  className="w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-ink)]/60 px-4 py-3 text-sm outline-none transition-colors focus:border-[var(--color-edge)]"
+                  className="w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-2)] px-4 py-3 text-sm outline-none transition-colors placeholder:text-[var(--color-text-faint)] focus:border-[var(--color-signal)]"
                 />
                 <button type="submit" className="btn-signal w-full justify-center">
                   {cta.button}

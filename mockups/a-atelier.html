@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cerberus / Variant A: Atelier Light</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3f0e8; --paper-2:#ece8dd; --ink:#16140f; --dim:#6b6658;
+    --accent:#1f2bd6; /* ultramarine, a confident non-generic blue */
+    --line:#d8d3c6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .mono{font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.22em;font-size:.72rem}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:26px 0;border-bottom:1px solid var(--line)}
+  .logo{display:flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque";font-weight:800;font-size:1.05rem}
+  .logo .mark{width:30px;height:30px;background:var(--accent);color:#fff;display:grid;place-items:center;border-radius:7px;font-size:.85rem}
+  .navlinks{display:flex;gap:30px}.navlinks a{color:var(--dim);text-decoration:none;font-size:.92rem}
+  .cta{background:var(--accent);color:#fff;padding:11px 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.9rem}
+  .cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+  .hero{padding:90px 0 60px;position:relative}
+  .kicker{display:flex;align-items:center;gap:14px;color:var(--accent);margin-bottom:34px}
+  .kicker .rule{height:1px;width:46px;background:var(--accent)}
+  h1{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(3rem,9vw,7.5rem);line-height:.9;letter-spacing:-.035em;max-width:13ch}
+  h1 em{font-style:normal;color:var(--accent);position:relative}
+  h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.09em;background:var(--accent);transform:scaleX(0);transform-origin:left;animation:draw 1s .9s cubic-bezier(.16,1,.3,1) forwards}
+  @keyframes draw{to{transform:scaleX(1)}}
+  .sub{margin-top:34px;max-width:46ch;font-size:1.12rem;line-height:1.6;color:var(--dim)}
+  .actions{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap}
+  .marquee{margin-top:80px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;overflow:hidden;white-space:nowrap}
+  .marquee .track{display:inline-block;animation:scroll 26s linear infinite}
+  .marquee span{color:var(--dim);margin:0 26px;font-family:"Bricolage Grotesque";font-weight:700;font-size:1.2rem}
+  .marquee span b{color:var(--accent)}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  .reveal{opacity:0;transform:translateY(20px);animation:up .9s cubic-bezier(.16,1,.3,1) forwards}
+  .d1{animation-delay:.15s}.d2{animation-delay:.35s}.d3{animation-delay:.55s}.d4{animation-delay:.7s}
+  @keyframes up{to{opacity:1;transform:none}}
+  .corner{position:absolute;top:90px;right:40px;text-align:right;color:var(--dim)}
+  .corner .big{font-family:"Bricolage Grotesque";font-weight:800;font-size:2.4rem;color:var(--ink)}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="reveal">
+      <div class="logo"><span class="mark">C</span> Cerberus <span style="color:var(--dim);font-weight:500">Systems</span></div>
+      <div class="navlinks"><a href="#">Services</a><a href="#">Industries</a><a href="#">Results</a><a href="#">About</a></div>
+      <a class="cta" href="#">Get in touch</a>
+    </nav>
+    <section class="hero">
+      <div class="corner reveal d3"><div class="big">2019</div><div class="mono">Building since</div></div>
+      <div class="kicker reveal d1"><span class="rule"></span><span class="mono">Business systems studio</span></div>
+      <h1 class="reveal d2">Do what you do, <em>better.</em></h1>
+      <p class="sub reveal d3">We help organizations streamline operations, automate the busywork, and accelerate growth with technology built around how your team actually works.</p>
+      <div class="actions reveal d4">
+        <a class="cta" href="#">Book a free consultation &rarr;</a>
+        <a class="cta ghost" href="#">See what we build</a>
+      </div>
+    </section>
+  </div>
+  <div class="marquee reveal d4">
+    <div class="track">
+      <span>Dealerships</span><span><b>/</b></span><span>Construction</span><span><b>/</b></span><span>Oilfield</span><span><b>/</b></span><span>Airports</span><span><b>/</b></span><span>Restaurants</span><span><b>/</b></span><span>Municipal</span><span><b>/</b></span>
+      <span>Dealerships</span><span><b>/</b></span><span>Construction</span><span><b>/</b></span><span>Oilfield</span><span><b>/</b></span><span>Airports</span><span><b>/</b></span><span>Restaurants</span><span><b>/</b></span><span>Municipal</span><span><b>/</b></span>
+    </div>
+  </div>
+</body>
+</html>

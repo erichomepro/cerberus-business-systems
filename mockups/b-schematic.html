@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cerberus / Variant B: Schematic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef1f5; --panel:#ffffff; --ink:#0d1320; --dim:#5c6678;
+    --accent:#1456ff; --accent-soft:#dbe6ff; --line:#dde3ec; --ok:#19b890;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .mono{font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.2em;font-size:.72rem}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+  .logo{display:flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque";font-weight:800;font-size:1.05rem}
+  .logo .mark{width:30px;height:30px;background:var(--accent);color:#fff;display:grid;place-items:center;border-radius:7px;font-size:.85rem}
+  .navlinks{display:flex;gap:30px}.navlinks a{color:var(--dim);text-decoration:none;font-size:.92rem}
+  .cta{background:var(--accent);color:#fff;padding:11px 20px;border-radius:10px;text-decoration:none;font-weight:600;font-size:.9rem}
+  .cta.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:50px;align-items:center;padding:60px 0}
+  .kicker{display:inline-flex;align-items:center;gap:10px;background:var(--accent-soft);color:var(--accent);padding:7px 14px;border-radius:999px;margin-bottom:26px}
+  .kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(20,86,255,.18)}
+  h1{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(2.6rem,5.6vw,4.6rem);line-height:.98;letter-spacing:-.03em}
+  h1 .g{color:var(--accent)}
+  .sub{margin-top:24px;max-width:44ch;font-size:1.08rem;line-height:1.6;color:var(--dim)}
+  .actions{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+  /* schematic panel */
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 30px 60px -30px rgba(13,19,32,.25);position:relative}
+  .panel .head{display:flex;justify-content:space-between;color:var(--dim);margin-bottom:14px}
+  .node{position:absolute;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:600;font-size:.82rem;display:flex;align-items:center;gap:8px}
+  .node .ic{width:8px;height:8px;border-radius:2px;background:var(--accent)}
+  .node.live{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .node .ic.g{background:var(--ok)}
+  svg .wire{fill:none;stroke:#c4cdda;stroke-width:2}
+  svg .flow{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:10 220;animation:dash 2.4s linear infinite}
+  @keyframes dash{to{stroke-dashoffset:-230}}
+  .stage{position:relative;height:330px}
+  .reveal{opacity:0;transform:translateY(18px);animation:up .8s cubic-bezier(.16,1,.3,1) forwards}
+  .d1{animation-delay:.1s}.d2{animation-delay:.28s}.d3{animation-delay:.46s}.d4{animation-delay:.62s}
+  @keyframes up{to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="reveal">
+      <div class="logo"><span class="mark">C</span> Cerberus <span style="color:var(--dim);font-weight:500">Systems</span></div>
+      <div class="navlinks"><a href="#">Services</a><a href="#">Industries</a><a href="#">Results</a><a href="#">About</a></div>
+      <a class="cta" href="#">Get in touch</a>
+    </nav>
+    <section class="hero">
+      <div>
+        <div class="kicker reveal d1"><span class="dot"></span><span class="mono">Systems that connect</span></div>
+        <h1 class="reveal d2">Helping businesses do what they do, <span class="g">better.</span></h1>
+        <p class="sub reveal d3">We connect the tools you already use, automate the handoffs between them, and turn scattered processes into one system that runs itself.</p>
+        <div class="actions reveal d4">
+          <a class="cta" href="#">Book a free consultation</a>
+          <a class="cta ghost" href="#">See how it works</a>
+        </div>
+      </div>
+      <div class="panel reveal d3">
+        <div class="head"><span class="mono">Live system map</span><span class="mono" style="color:var(--ok)">&#9679; running</span></div>
+        <div class="stage">
+          <svg viewBox="0 0 460 330" width="100%" height="100%" style="position:absolute;inset:0">
+            <path class="wire" d="M110 60 C 200 60, 220 165, 300 165"/>
+            <path class="wire" d="M110 165 H 300"/>
+            <path class="wire" d="M110 270 C 200 270, 220 165, 300 165"/>
+            <path class="flow" d="M110 60 C 200 60, 220 165, 300 165"/>
+            <path class="flow" d="M110 165 H 300" style="animation-delay:.6s"/>
+            <path class="flow" d="M110 270 C 200 270, 220 165, 300 165" style="animation-delay:1.2s"/>
+          </svg>
+          <div class="node" style="top:42px;left:0"><span class="ic"></span>CRM</div>
+          <div class="node" style="top:147px;left:0"><span class="ic"></span>Forms &amp; intake</div>
+          <div class="node" style="top:252px;left:0"><span class="ic"></span>Invoices</div>
+          <div class="node live" style="top:138px;left:300px"><span class="ic g"></span>Cerberus engine</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

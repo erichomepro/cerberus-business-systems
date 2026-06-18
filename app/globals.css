@@ -2,31 +2,28 @@
 
 /* ----------------------------------------------------------------------------
    Cerberus Business Systems design tokens.
-   Direction: engineered / control-room. Deep ink base, electric "signal" blue
-   (their brand HSL 216 100% 50%) elevated with a cyan edge plus gradient glows.
+   Direction: Schematic. Clean light system on cool slate, the client's brand
+   blue (#0062FF) as the single confident accent. No dark-cyber, no dots.
 ---------------------------------------------------------------------------- */
 @theme {
-  --color-ink: #070a14;
-  --color-ink-2: #0b1020;
-  --color-surface: #111728;
-  --color-surface-2: #161d33;
-  --color-line: #222b45;
+  --color-ink: #eef1f6;       /* page background (cool light slate) */
+  --color-ink-2: #e7ebf2;     /* alternate section background */
+  --color-surface: #ffffff;   /* panels / cards */
+  --color-surface-2: #f5f7fb;
+  --color-line: #dce2ec;      /* hairlines */
 
-  --color-signal: #2b7bff;   /* elevated brand blue */
-  --color-signal-deep: #0062ff; /* original brand blue (HSL 216 100% 50%) */
-  --color-edge: #38e8ff;     /* new cyan edge accent */
+  --color-signal: #0062ff;    /* brand blue */
+  --color-signal-deep: #0046cc;
+  --color-edge: #0062ff;      /* accent == brand blue on light */
+  --color-ok: #16a34a;        /* "running" status */
 
-  --color-text: #eaf0ff;
-  --color-text-dim: #9aa6c4;
-  --color-text-faint: #5d6688;
+  --color-text: #0c1322;      /* near-black ink */
+  --color-text-dim: #56607a;
+  --color-text-faint: #8a94a8;
 
   --font-display: var(--font-bricolage), "DM Sans", sans-serif;
   --font-body: var(--font-dm-sans), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
-}
-
-:root {
-  --text-faint: #5d6688;
 }
 
 * {
@@ -46,94 +43,95 @@ body {
   overflow-x: hidden;
 }
 
-/* Grain + atmosphere overlay applied at the app shell level */
+/* Subtle atmosphere for a light theme: a faint blue wash, no heavy vignette */
 .atmosphere {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 1;
-}
-.atmosphere::before {
-  /* subtle vignette */
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(120% 80% at 50% -10%, transparent 40%, rgba(7, 10, 20, 0.7) 100%);
-}
-.atmosphere::after {
-  /* fine grain */
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 0;
+  background:
+    radial-gradient(60% 50% at 85% -5%, rgba(0, 98, 255, 0.06), transparent 60%),
+    radial-gradient(50% 40% at 0% 100%, rgba(0, 98, 255, 0.05), transparent 60%);
 }
 
-/* Type helpers */
 .font-display { font-family: var(--font-display); }
 .font-mono { font-family: var(--font-mono); }
 
 .eyebrow {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--color-edge);
+  color: var(--color-signal);
 }
 
 .text-gradient {
-  background: linear-gradient(100deg, var(--color-text) 0%, var(--color-text) 40%, var(--color-edge) 75%, var(--color-signal) 100%);
+  background: linear-gradient(100deg, var(--color-text) 0%, var(--color-text) 55%, var(--color-signal) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Glow utilities */
-.signal-glow { box-shadow: 0 0 0 1px rgba(43, 123, 255, 0.25), 0 18px 60px -20px rgba(43, 123, 255, 0.55); }
-.edge-line { background: linear-gradient(90deg, transparent, var(--color-edge), transparent); }
+.signal-glow { box-shadow: 0 18px 50px -24px rgba(0, 98, 255, 0.45); }
+.edge-line { background: linear-gradient(90deg, transparent, var(--color-signal), transparent); }
 
-/* Glass panels */
+/* Light glass panels (white, soft) */
 .glass {
-  background: linear-gradient(180deg, rgba(22, 29, 51, 0.72), rgba(11, 16, 32, 0.55));
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(56, 232, 255, 0.08);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  box-shadow: 0 24px 60px -36px rgba(12, 19, 34, 0.28);
 }
-.glass:hover { border-color: rgba(56, 232, 255, 0.22); }
+.glass:hover { border-color: rgba(0, 98, 255, 0.4); }
 
-/* Magnetic / interactive button */
+/* Pill of soft brand blue, used as a status / kicker chip */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(0, 98, 255, 0.09);
+  color: var(--color-signal);
+}
+
 .btn-signal {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.95rem 1.6rem;
+  gap: 0.55rem;
+  padding: 0.9rem 1.55rem;
   font-weight: 600;
-  color: #04122e;
-  background: linear-gradient(120deg, var(--color-edge), var(--color-signal));
-  border-radius: 999px;
+  color: #ffffff;
+  background: var(--color-signal);
+  border-radius: 12px;
   overflow: hidden;
-  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s;
-  box-shadow: 0 14px 40px -12px rgba(56, 232, 255, 0.6);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s, background 0.25s;
+  box-shadow: 0 14px 34px -14px rgba(0, 98, 255, 0.6);
 }
-.btn-signal:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 22px 60px -14px rgba(56, 232, 255, 0.8); }
+.btn-signal:hover {
+  transform: translateY(-2px);
+  background: var(--color-signal-deep);
+  box-shadow: 0 22px 48px -16px rgba(0, 98, 255, 0.7);
+}
 
 .btn-ghost {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.95rem 1.5rem;
-  border-radius: 999px;
+  padding: 0.9rem 1.5rem;
+  border-radius: 12px;
+  background: var(--color-surface);
   border: 1px solid var(--color-line);
   color: var(--color-text);
-  transition: border-color 0.25s, color 0.25s, background 0.25s;
+  transition: border-color 0.25s, color 0.25s;
 }
-.btn-ghost:hover { border-color: var(--color-edge); color: var(--color-edge); }
+.btn-ghost:hover { border-color: var(--color-signal); color: var(--color-signal); }
 
-/* Hairline grid background for technical sections */
+/* Hairline technical grid for accent sections */
 .grid-lines {
   background-image:
-    linear-gradient(rgba(56, 232, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 232, 255, 0.045) 1px, transparent 1px);
+    linear-gradient(rgba(12, 19, 34, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(12, 19, 34, 0.04) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 

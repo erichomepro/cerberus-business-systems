@@ -36,7 +36,7 @@ export default function Services() {
               {/* hover glow */}
               <div
                 className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
-                style={{ background: "radial-gradient(circle, rgba(56,232,255,0.35), transparent 60%)" }}
+                style={{ background: "radial-gradient(circle, rgba(0,98,255,0.16), transparent 60%)" }}
               />
               <span className="eyebrow">{s.eyebrow}</span>
               <h3 className="font-display mt-4 text-2xl font-bold leading-tight tracking-[-0.01em]">
@@ -46,7 +46,7 @@ export default function Services() {
               <ul className="mt-6 space-y-2.5 border-t border-[var(--color-line)] pt-5">
                 {s.points.map((p) => (
                   <li key={p} className="flex items-center gap-3 text-sm text-[var(--color-text)]">
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-edge)] shadow-[0_0_10px_var(--color-edge)]" />
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-signal)]" />
                     {p}
                   </li>
                 ))}

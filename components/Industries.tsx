@@ -47,7 +47,7 @@ export default function Industries() {
                 {i === active && (
                   <motion.span
                     layoutId="ind-active"
-                    className="absolute -left-3 top-1/2 h-8 w-[3px] -translate-y-1/2 rounded-full bg-[var(--color-edge)] shadow-[0_0_12px_var(--color-edge)]"
+                    className="absolute -left-3 top-1/2 h-8 w-[3px] -translate-y-1/2 rounded-full bg-[var(--color-signal)]"
                   />
                 )}
               </button>
@@ -60,7 +60,7 @@ export default function Industries() {
           <div className="glass relative h-full overflow-hidden rounded-3xl p-8 md:p-12">
             <div
               className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full blur-3xl"
-              style={{ background: "radial-gradient(circle, rgba(43,123,255,0.3), transparent 60%)" }}
+              style={{ background: "radial-gradient(circle, rgba(0,98,255,0.14), transparent 60%)" }}
             />
             <AnimatePresence mode="wait">
               <motion.div

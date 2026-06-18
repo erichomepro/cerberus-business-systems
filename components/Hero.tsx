@@ -1,107 +1,126 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { brand } from "@/lib/content";
 
-// WebGL is client-only; render nothing on the server to avoid hydration churn.
-const HeroCanvas = dynamic(() => import("./HeroCanvas"), { ssr: false });
-
-const headline = ["Helping", "businesses", "do what", "they do,", "better."];
+const headline = ["Helping", "businesses", "do what they", "do, better."];
 
 const container = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.08, delayChildren: 0.15 } },
+  show: { transition: { staggerChildren: 0.09, delayChildren: 0.12 } },
 };
 const wordUp = {
-  hidden: { y: "110%", opacity: 0 },
-  show: { y: "0%", opacity: 1, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] as const } },
+  hidden: { y: "112%" },
+  show: { y: "0%", transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] as const } },
 };
 
 export default function Hero() {
   return (
-    <section className="relative min-h-[100svh] w-full overflow-hidden grid-lines">
-      {/* Gradient mesh atmosphere */}
-      <div className="pointer-events-none absolute inset-0 z-0">
-        <div
-          className="absolute -top-1/3 left-1/2 h-[80vh] w-[80vw] -translate-x-1/2 rounded-full blur-[120px]"
-          style={{ background: "radial-gradient(circle, rgba(43,123,255,0.28), transparent 60%)" }}
-        />
-        <div
-          className="absolute bottom-0 right-0 h-[55vh] w-[45vw] rounded-full blur-[130px]"
-          style={{ background: "radial-gradient(circle, rgba(56,232,255,0.18), transparent 60%)" }}
-        />
-      </div>
-
-      {/* WebGL network */}
-      <div className="absolute inset-0 z-[1]">
-        <HeroCanvas />
-      </div>
-
-      {/* Content */}
-      <div className="relative z-[2] mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-center px-6 pt-28 md:px-10">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="mb-7 flex items-center gap-3"
-        >
-          <span className="h-px w-10 edge-line" />
-          <span className="eyebrow">Business Systems / Est. {brand.founded}</span>
-        </motion.div>
-
-        <motion.h1
-          variants={container}
-          initial="hidden"
-          animate="show"
-          className="font-display max-w-5xl text-[clamp(2.6rem,8vw,6.4rem)] font-bold leading-[0.95] tracking-[-0.03em]"
-        >
-          {headline.map((word, i) => (
-            <span key={i} className="block overflow-hidden">
-              <motion.span
-                variants={wordUp}
-                className={`inline-block ${i === headline.length - 1 ? "text-gradient" : ""}`}
-              >
-                {word}
-              </motion.span>
+    <section className="relative overflow-hidden grid-lines">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-36 md:px-10 lg:grid-cols-12 lg:gap-10 lg:pt-40">
+        {/* Left: kinetic typography */}
+        <div className="lg:col-span-6">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.05 }}
+            className="chip mb-7"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-signal)]" />
+            <span className="font-mono text-[0.7rem] uppercase tracking-[0.22em]">
+              Business systems studio / Est. {brand.founded}
             </span>
-          ))}
-        </motion.h1>
+          </motion.div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.7 }}
-          className="mt-8 max-w-xl text-lg leading-relaxed text-[var(--color-text-dim)]"
-        >
-          {brand.lede}
-        </motion.p>
+          <motion.h1
+            variants={container}
+            initial="hidden"
+            animate="show"
+            className="font-display text-[clamp(2.6rem,6.4vw,5.4rem)] font-extrabold leading-[0.95] tracking-[-0.035em]"
+          >
+            {headline.map((line, i) => (
+              <span key={i} className="block overflow-hidden pb-[0.06em]">
+                <motion.span
+                  variants={wordUp}
+                  className={`inline-block ${i === headline.length - 1 ? "text-[var(--color-signal)]" : ""}`}
+                >
+                  {line}
+                </motion.span>
+              </span>
+            ))}
+          </motion.h1>
 
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.7 }}
+            className="mt-7 max-w-md text-lg leading-relaxed text-[var(--color-text-dim)]"
+          >
+            We help organizations streamline operations, automate the busywork, and accelerate growth with technology built around how your team actually works.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.85 }}
+            className="mt-9 flex flex-wrap items-center gap-4"
+          >
+            <a href="#contact" className="btn-signal">
+              Book a free consultation
+              <span aria-hidden>&rarr;</span>
+            </a>
+            <a href="#services" className="btn-ghost">
+              See what we build
+            </a>
+          </motion.div>
+        </div>
+
+        {/* Right: cinematic video panel */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.85 }}
-          className="mt-10 flex flex-wrap items-center gap-4"
+          initial={{ opacity: 0, scale: 0.96, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-6"
         >
-          <a href="#contact" className="btn-signal">
-            Book a free consultation
-            <span aria-hidden>&rarr;</span>
-          </a>
-          <a href="#services" className="btn-ghost">
-            Explore what we build
-          </a>
+          <div className="glass relative overflow-hidden rounded-[26px] p-2">
+            <div className="relative overflow-hidden rounded-[18px]">
+              <video
+                className="aspect-[4/3] w-full object-cover"
+                autoPlay
+                muted
+                loop
+                playsInline
+                poster="/hero-poster.jpg"
+              >
+                <source src="/hero.mp4" type="video/mp4" />
+              </video>
+              {/* brand-blue grade + readability scrim */}
+              <div
+                className="pointer-events-none absolute inset-0"
+                style={{ background: "linear-gradient(160deg, rgba(0,98,255,0.10), transparent 45%, rgba(7,12,24,0.32))" }}
+              />
+              {/* overlay UI */}
+              <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-white/85 px-3 py-1.5 backdrop-blur">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--color-ok)] opacity-60" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--color-ok)]" />
+                </span>
+                <span className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-[var(--color-text)]">
+                  Systems online
+                </span>
+              </div>
+              <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                <p className="font-display text-lg font-bold text-white drop-shadow">
+                  Operations, automated.
+                </p>
+                <span className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-white/80">
+                  Cerberus engine
+                </span>
+              </div>
+            </div>
+          </div>
         </motion.div>
       </div>
-
-      {/* Scroll hint */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.4 }}
-        className="absolute bottom-8 left-1/2 z-[2] -translate-x-1/2 font-mono text-[0.65rem] uppercase tracking-[0.3em] text-[var(--color-text-dim)]"
-      >
-        <span className="inline-block animate-bounce">Scroll</span>
-      </motion.div>
     </section>
   );
 }
