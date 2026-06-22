@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { brand, nav } from "@/lib/content";
 
@@ -26,14 +27,15 @@ export default function Nav() {
           scrolled ? "glass py-2.5 signal-glow" : "py-3.5"
         }`}
       >
-        <a href="#top" className="flex items-center gap-2.5">
-          <span className="relative grid h-8 w-8 place-items-center">
-            <span className="absolute inset-0 rounded-md bg-gradient-to-br from-[var(--color-edge)] to-[var(--color-signal)] opacity-90" />
-            <span className="relative font-display text-sm font-extrabold text-[#04122e]">C</span>
-          </span>
-          <span className="font-display text-[0.95rem] font-bold tracking-tight">
-            Cerberus<span className="text-[var(--color-text-dim)]"> Systems</span>
-          </span>
+        <a href="#top" className="flex items-center" aria-label={brand.name}>
+          <Image
+            src="/brand/logo-lockup.png"
+            alt={brand.name}
+            width={1574}
+            height={1006}
+            priority
+            className="h-11 w-auto"
+          />
         </a>
 
         <div className="hidden items-center gap-1 md:flex">
