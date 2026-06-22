@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { brand } from "@/lib/content";
 
@@ -17,7 +18,16 @@ const wordUp = {
 export default function Hero() {
   return (
     <section className="relative overflow-hidden grid-lines">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-36 md:px-10 lg:grid-cols-12 lg:gap-10 lg:pt-40">
+      {/* faint three-wolf brand watermark for depth */}
+      <Image
+        src="/brand/wolf-mark.png"
+        alt=""
+        aria-hidden
+        width={1424}
+        height={831}
+        className="pointer-events-none absolute bottom-[-10%] left-1/2 z-0 w-[min(860px,78%)] -translate-x-1/2 select-none opacity-[0.06] mix-blend-multiply"
+      />
+      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-36 md:px-10 lg:grid-cols-12 lg:gap-10 lg:pt-40">
         {/* Left: kinetic typography */}
         <div className="lg:col-span-6">
           <motion.div
