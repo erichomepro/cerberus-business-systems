@@ -34,7 +34,7 @@ export default function Nav() {
             width={1574}
             height={1006}
             priority
-            className="h-11 w-auto"
+            className="h-14 w-auto md:h-[68px]"
           />
         </a>
 
